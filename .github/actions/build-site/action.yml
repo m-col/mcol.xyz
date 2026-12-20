@@ -28,8 +28,10 @@ runs:
         # gitja's prebuilt binary links against libicuuc.so.74 etc, which
         # the runner's Ubuntu release no longer ships. Extract them from
         # the Ubuntu 24.04 package without installing it system-wide.
+        # Pin the noble *release* build: point releases (e.g. -1ubuntu3.1)
+        # get deleted from the pool when superseded, which breaks the build.
         curl -fsSL -o /tmp/libicu74.deb \
-          http://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb
+          http://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3_amd64.deb
         dpkg-deb -x /tmp/libicu74.deb /tmp/icu74
         echo "LD_LIBRARY_PATH=/tmp/icu74/usr/lib/x86_64-linux-gnu" >> "$GITHUB_ENV"
 
